@@ -202,7 +202,7 @@ if (Test-Path $readme) {
 Write-Host ""
 Write-Host "--- STEP 2: Compiling EAs ---" -ForegroundColor Cyan
 
-$dateSuffix = "20261130"
+$dateSuffix = "20261230"
 
 if ($Platform -eq "ALL" -or $Platform -eq "MT4") {
     # 0. EA Budak Ubat MT4 v1.68 (Latest; same logic as MT5 v1.68; MT4's own whitelist)

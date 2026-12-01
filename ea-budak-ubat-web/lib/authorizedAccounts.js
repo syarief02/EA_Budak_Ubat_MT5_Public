@@ -37,8 +37,8 @@ export const AUTHORIZED_ACCOUNTS_DISPLAY = `${Math.floor(ALL_AUTHORIZED_ACCOUNTS
 // Trial cutoff for unauthorized real accounts. Whitelisted and demo accounts never expire.
 // update-ea.ps1 rewrites this expiryDate; every EA's trial date and dated download URL below is built from it,
 // so the site cannot point at a binary name from another month.
-export const TRIAL = { expiryDate: "2026-11-30" };
-// "2026-11-30" -> "20261130", the suffix in the binary file names.
+export const TRIAL = { expiryDate: "2026-12-30" };
+// "2026-12-30" -> "20261230", the suffix in the binary file names.
 export const TRIAL_FILE_DATE = TRIAL.expiryDate.replace(/-/g, "");
 
 export const EA_DATABASE = [

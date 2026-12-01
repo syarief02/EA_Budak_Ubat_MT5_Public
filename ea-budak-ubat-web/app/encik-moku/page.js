@@ -6,8 +6,8 @@ import AccountChecker from "@/app/components/AccountChecker";
 import SiteNav from "@/app/components/SiteNav";
 import SiteFooter from "@/app/components/SiteFooter";
 
-const DOWNLOAD_MT4 = "https://github.com/syarief02/EA-Encik-Moku/raw/master/EA%20-%20Encik%20Moku%20-%20MT4%20-%2020261130.ex4";
-const DOWNLOAD_MT5 = "https://github.com/syarief02/EA-Encik-Moku/raw/master/EA%20-%20Encik%20Moku%20v1.06%20-%20MT5%20-%2020261130.ex5";
+const DOWNLOAD_MT4 = "https://github.com/syarief02/EA-Encik-Moku/raw/master/EA%20-%20Encik%20Moku%20-%20MT4%20-%2020261230.ex4";
+const DOWNLOAD_MT5 = "https://github.com/syarief02/EA-Encik-Moku/raw/master/EA%20-%20Encik%20Moku%20v1.06%20-%20MT5%20-%2020261230.ex5";
 
 const FEATURES = [
     { icon: "🏯", title: "Ichimoku Kinko Hyo", desc: "Core trend detection — Tenkan-sen must be above (buy) or below (sell) both Senkou Span A, Senkou Span B, and Kijun-sen. Price above/below the Kumo cloud." },
@@ -98,7 +98,7 @@ export default function EncikMokuPage() {
                         <a href="#installation" className="btn btn-secondary">📖 Installation Guide</a>
                     </div>
                     <p className="hero-note">
-                        <strong>Open Source</strong> — Free to use. Expires 2026-11-30. By Syarief Azman.
+                        <strong>Open Source</strong> — Free to use. Expires 2026-12-30. By Syarief Azman.
                     </p>
                 </div>
             </section>
