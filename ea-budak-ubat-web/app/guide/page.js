@@ -69,6 +69,7 @@ const PRODUCTS = [
             { q: "How to get authorized?", a: "Register through a broker partner link, then send the broker, the platform (MT4 or MT5) and the account number to @SyariefAzman on Telegram, or use the license request form at eabudakubat.com/brokers." },
             { q: "Demo account via your link?", a: "Not needed. A demo account from any broker runs the EA free with no expiry; the partner link is only for the free permanent license on a live account." },
             { q: "How to update?", a: "Save your inputs (Inputs → Save), delete the old .ex4/.ex5 from MQL4/Experts or MQL5/Experts, copy in the latest file from eabudakubat.com/ea-budak-ubat, restart MT4/MT5, re-attach and load the inputs. MT4 v1.62 → v1.68 renamed several inputs (*_Inp), so check them. A licensed live account stays permanent, so updating is optional." },
+            { q: "Move my license to a new account?", a: "Not possible: a license belongs to one account number, and a file already sent cannot be recalled. The old account stays licensed for good. For the new account, open it through a partner broker (eabudakubat.com/brokers) and send the number with MT4/MT5 for a free license, or use the MQL5 Market version (MT5 #195399), which runs on any broker and covers several accounts." },
         ],
     },
     {
