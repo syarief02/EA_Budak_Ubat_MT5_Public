@@ -8,7 +8,10 @@ const MQL5_MARKET_LINK = "https://www.mql5.com/en/market/product/195399";
 const SIGNAL_LINK = "https://www.mql5.com/en/channels/eabudakubat";
 
 // Site-wide footer (every page uses it); uses the shared .footer styles from globals.css plus hp- styles.
-export default function SiteFooter() {
+// `hide` lists broker names to leave out of the broker column (FBS on /brokers for visitors from Indonesia, see proxy.js).
+export default function SiteFooter({ hide }) {
+  const brokers = hide?.length ? PARTNER_BROKERS.filter((b) => !hide.includes(b.name)) : PARTNER_BROKERS;
+  const featured = hide?.length ? brokers.slice(0, FEATURED_BROKERS.length) : FEATURED_BROKERS;
   return (
     <footer className="footer hp-footer hp">
       <div className="container">
@@ -38,12 +41,12 @@ export default function SiteFooter() {
           <div>
             <h4>Partner brokers</h4>
             <ul className="footer-links">
-              {FEATURED_BROKERS.map((b) => (
+              {featured.map((b) => (
                 <li key={b.name}>
                   <a href={b.url} target="_blank" rel="noopener noreferrer sponsored">{b.name}</a>
                 </li>
               ))}
-              <li><Link href="/brokers">All {PARTNER_BROKERS.length} partner brokers</Link></li>
+              <li><Link href="/brokers">All {brokers.length} partner brokers</Link></li>
               <li><Link href="/#authorization">License checker</Link></li>
             </ul>
           </div>

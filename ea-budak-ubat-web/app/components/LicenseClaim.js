@@ -16,7 +16,10 @@ const PLATFORMS = ["MT4", "MT5"];
 // Nothing is submitted to our servers: the message is copied, or handed to the visitor's own mail app.
 // Broker, platform and account number are all needed to whitelist the right build, so the buttons stay
 // disabled until each one is filled in.
-export default function LicenseClaim() {
+// `hide` lists broker names to leave out of the broker list (FBS for visitors from Indonesia, see proxy.js).
+const NO_BROKERS = [];
+
+export default function LicenseClaim({ hide = NO_BROKERS }) {
   const [broker, setBroker] = useState("");
   const [platform, setPlatform] = useState("");
   const [account, setAccount] = useState("");
@@ -71,7 +74,7 @@ export default function LicenseClaim() {
           <span>Broker</span>
           <select value={broker} onChange={(e) => setBroker(e.target.value)}>
             <option value="">Select your broker</option>
-            {PARTNER_BROKERS.map((b) => (
+            {PARTNER_BROKERS.filter((b) => !hide.includes(b.name)).map((b) => (
               <option key={b.name} value={b.name}>{b.name}</option>
             ))}
           </select>

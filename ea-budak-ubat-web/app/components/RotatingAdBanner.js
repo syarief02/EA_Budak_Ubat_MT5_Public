@@ -45,11 +45,18 @@ function BannerImage({ ad, className }) {
   );
 }
 
-export default function RotatingAdBanner({ variant = "strip" }) {
+const NO_BROKERS = [];
+
+// `hide` lists broker names whose ads are left out (FBS on /brokers for visitors from Indonesia, see proxy.js).
+export default function RotatingAdBanner({ variant = "strip", hide = NO_BROKERS }) {
+  const hideKey = hide.join("|");
   const ads = useMemo(() => {
-    const active = getActiveAds();
-    return active.length > 0 ? active : BROKER_ADS;
-  }, []);
+    const shown = (list) => list.filter((ad) => !hide.includes(ad.broker));
+    const active = shown(getActiveAds());
+    return active.length > 0 ? active : shown(BROKER_ADS);
+    // hideKey stands in for `hide`, so a new array with the same names doesn't rebuild the list
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hideKey]);
 
   const [slide, dispatch] = useReducer(slideReducer, { index: 0, phase: "shown", target: null, fadeMs: 0 });
   const [isPaused, setIsPaused] = useState(false);
