@@ -101,6 +101,7 @@ When the user asks to **update ads banners** or change broker promotions (e.g. `
 1. **Auto-Sync Engine**: `ea-budak-ubat-web/lib/adsData.js` automatically syncs with `BROKERS` in `authorizedAccounts.js`. Any broker in `BROKERS` without a custom ad entry will automatically be generated in the rotation with its partner link and default banner!
 2. **Custom Campaign**: Edit or add entries in `ea-budak-ubat-web/lib/adsData.js` (`headline`, `badge`, `cta`, `expiryDate`, `active`, `url`).
 3. **Media assets**: Place new banner image/SVG in `ea-budak-ubat-web/public/banners/<broker>-banner.<ext>`.
+   - **Ad blockers:** Brave Shields and EasyList-based blockers hide links to some affiliate trackers (e.g. XM's `clicks.pipaffiliates.com`, which emptied the XM banner until 2026-12-29). Such a broker gets a `/go/<slug>` redirect: add the real link to `GO_LINKS` in `ea-budak-ubat-web/next.config.mjs` and use `"/go/<slug>"` as its `url` in `partnerBrokers.js`, `authorizedAccounts.js` (BROKERS) and `adsData.js`. Check in Brave that no broker link has `display: none`.
 4. **Verify, Push & Deploy**:
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass; cd ".\ea-budak-ubat-web"; npm run build; cd ".."; git add .; git commit -m "Update broker promotional ads and banners"; git push origin main; npx -y vercel --prod --yes --token $env:VERCEL_TOKEN
