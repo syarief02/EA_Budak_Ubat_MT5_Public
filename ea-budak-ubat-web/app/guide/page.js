@@ -321,8 +321,8 @@ export default function GuidePage() {
                     </div>
                     <h1><span className="gradient-text">Comprehensive Guide</span></h1>
                     <p className="hero-subtitle">
-                        Everything you need to know about all 6 Expert Advisors and trading tools
-                        by Syarief Azman — strategies, parameters, installation, and FAQs.
+                        Everything you need to know about our 6 flagship Expert Advisors by Syarief Azman:
+                        strategies, parameters, installation, and FAQs.
                     </p>
                     <div className="hero-actions">
                         <a href="#overview" className="btn btn-primary" style={{ animation: "none" }}>📖 Start Reading</a>
@@ -337,7 +337,11 @@ export default function GuidePage() {
                     <div className="section-header animate-in">
                         <span className="label">Overview</span>
                         <h2>Choose the Right Tool</h2>
-                        <p>6 trading tools, each designed for a different strategy and market condition.</p>
+                        <p>
+                            6 flagship EAs, each designed for a different strategy and market condition. More EAs,
+                            indicators, utilities and libraries are in the{" "}
+                            <Link href="/products">MQL5 Market catalogue</Link>.
+                        </p>
                     </div>
                     <div className="animate-in">
                         <div className="glass-card">
