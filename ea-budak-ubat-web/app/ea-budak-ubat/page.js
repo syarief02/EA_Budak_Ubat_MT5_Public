@@ -223,6 +223,9 @@ export default function EABudakUbatPage() {
                   <a href={DOWNLOAD_MT5} className="btn btn-primary">⬇️ Download MT5 (v1.68)</a>
                   <a href={DOWNLOAD_MT4} className="btn btn-secondary">⬇️ Download MT4 (v1.68)</a>
                 </div>
+                <p style={{ margin: "6px 0 8px", fontSize: "0.82rem", lineHeight: 1.5, color: "var(--text-muted)" }}>
+                  Runs in MT4/MT5 on a Windows PC or a <a href="#vps" style={{ textDecoration: "underline" }}>VPS</a>. The phone app can&apos;t run EAs, only show the trades.
+                </p>
                 <div className="track-buttons-row" style={{ marginTop: "4px" }}>
                   <Link href="/tools#presets" className="btn btn-secondary btn-sm">⚙️ Presets (.set)</Link>
                   <Link href="/tools#calculator" className="btn btn-secondary btn-sm">🧮 Risk Calculator</Link>
