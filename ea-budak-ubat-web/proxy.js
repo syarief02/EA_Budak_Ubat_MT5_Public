@@ -5,18 +5,17 @@ import { HIDDEN_BROKERS_BY_COUNTRY, HIDDEN_BROKERS_COOKIE } from "./lib/brokerRe
 // alpha-2) and overwrites any value a client sends. The site is served by Vercel directly (not proxied by
 // Cloudflare), so this is the visitor's real country (or their VPN's).
 //
-// 1. /brokers without FBS: visitors from Indonesia (owner's request, 2 Dec 2026, this page only) and from any
-//    country where FBS is hidden get /brokers/no-fbs, while the address bar still shows /brokers.
-// 2. Every page: for a country in HIDDEN_BROKERS_BY_COUNTRY (South Africa: FBS, 29 Dec 2026), the hidden
-//    broker names go in a cookie, which the layout, globals.css and useHiddenBrokers turn into "not shown".
-//    The cookie is removed once the visitor browses from a country without restrictions.
+// For a country in HIDDEN_BROKERS_BY_COUNTRY (Indonesia and South Africa: FBS, see lib/brokerRestrictions.js):
+// 1. /brokers is served from /brokers/no-fbs while the address bar still shows /brokers, so FBS is not in the
+//    page at all.
+// 2. Every page: the hidden broker names go in a cookie, which the layout, globals.css and useHiddenBrokers turn
+//    into "not shown". The cookie is removed once the visitor browses from a country without restrictions.
 export function proxy(request) {
   const country = request.headers.get("x-vercel-ip-country");
   const hidden = country ? HIDDEN_BROKERS_BY_COUNTRY[country] : undefined;
 
-  const withoutFbs = country === "ID" || Boolean(hidden?.includes("FBS"));
   const response =
-    request.nextUrl.pathname === "/brokers" && withoutFbs
+    request.nextUrl.pathname === "/brokers" && hidden?.includes("FBS")
       ? NextResponse.rewrite(new URL("/brokers/no-fbs", request.url))
       : NextResponse.next();
 
@@ -31,13 +30,16 @@ export function proxy(request) {
   return response;
 }
 
-// Next.js only accepts literals here. The two catch-all sources match pages only: not /api, Next.js assets or files
+// Next.js only accepts literals here. The sources match pages only: not /api, Next.js assets or files
 // with an extension (images, videos, downloads). Vercel checks the conditions before running the proxy, so pages
 // for everyone else are served as before. The country list must match HIDDEN_BROKERS_BY_COUNTRY, and the cookie
 // name HIDDEN_BROKERS_COOKIE.
 export const config = {
   matcher: [
-    "/brokers",
+    {
+      source: "/((?!api|_next/static|_next/image|.*\\..*).*)",
+      has: [{ type: "header", key: "x-vercel-ip-country", value: "ID" }],
+    },
     {
       source: "/((?!api|_next/static|_next/image|.*\\..*).*)",
       has: [{ type: "header", key: "x-vercel-ip-country", value: "ZA" }],

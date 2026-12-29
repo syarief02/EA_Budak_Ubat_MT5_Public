@@ -1,8 +1,8 @@
 import BrokersView from "../BrokersView";
 import { PARTNER_BROKERS } from "@/lib/partnerBrokers";
 
-// /brokers without FBS: proxy.js rewrites /brokers here for visitors from Indonesia (owner's request, 2 Dec 2026)
-// and South Africa (FBS forbids promotion there, 29 Dec 2026), so the address bar still shows /brokers.
+// /brokers without FBS: proxy.js rewrites /brokers here for visitors from countries where FBS is hidden
+// (Indonesia and South Africa, lib/brokerRestrictions.js), so the address bar still shows /brokers.
 // FBS is left out of the cards, the license form, the banner strip and the footer.
 const HIDDEN_BROKERS = ["FBS"];
 

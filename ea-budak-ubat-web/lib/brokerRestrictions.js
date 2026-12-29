@@ -8,6 +8,8 @@
 export const HIDDEN_BROKERS_COOKIE = "hide_brokers";
 
 export const HIDDEN_BROKERS_BY_COUNTRY = {
+  // Owner's request: /brokers only from 2 Dec 2026, every page from 29 Dec 2026.
+  ID: ["FBS"],
   // FBS Partners, 29 Dec 2026: no paid ads, social media posts or referral links targeting South Africa.
   ZA: ["FBS"],
 };
