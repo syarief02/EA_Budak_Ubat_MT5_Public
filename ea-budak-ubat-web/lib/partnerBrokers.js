@@ -1,14 +1,28 @@
 // Partner (IB/affiliate) brokers shown on the home page (top 3) and the full /brokers directory.
+// Order = ranking: the first three are the featured brokers (home page, footer, license checker). Headway is #1
+// since 29 Dec 2026 (owner's request). `guide` links a broker's own sign-up guide page on this site.
 // The whitelist checker uses its own list in lib/authorizedAccounts.js (BROKERS); keep links in sync.
 
 export const FREE_LICENSE_MIN_DEPOSIT = "$100";
 
 export const PARTNER_BROKERS = [
   {
-    name: "FBS",
+    name: "Headway",
     tag: "#1 Recommended",
+    headline: "Cent accounts for EA Budak Ubat, plus a $150 no-deposit bonus",
+    desc: "Our first choice for running EA Budak Ubat. On a Cent account a $100 deposit shows as 10,000 cents, so the EA trades 0.01 lots with far more room for the grid. New clients can also claim a $150 no-deposit bonus to try 5 markets for 7 days (profit withdrawals follow Headway's bonus terms); the free EA license needs a $100 deposit.",
+    id: "516d6b",
+    url: "https://headway.partners/landings/en/bonus-150/?hwp=516d6b",
+    guide: "/headway",
+    features: ["Cent & Standard accounts", "MT4 & MT5", "FPX, DuitNow & USDT deposits", "$150 no-deposit bonus"],
+    minDeposit: "$0 (bonus account)",
+    color: "#f59e0b",
+  },
+  {
+    name: "FBS",
+    tag: "#2 Recommended",
     headline: "Fast execution and high leverage",
-    desc: "Our first choice for running EA Budak Ubat. Standard accounts with market execution from 0.01s, spreads from 0.7 pips and leverage up to 1:3000 for a deeper margin cushion.",
+    desc: "A strong pick for Standard accounts, with market execution from 0.01s, spreads from 0.7 pips and leverage up to 1:3000 for a deeper margin cushion.",
     id: "588292",
     url: "https://fbs.partners?ibl=154319&ibp=588292",
     features: ["Leverage up to 1:3000", "Execution from 0.01s", "Spreads from 0.7 pips", "$5 broker minimum"],
@@ -17,7 +31,7 @@ export const PARTNER_BROKERS = [
   },
   {
     name: "Tickmill",
-    tag: "#2 Recommended",
+    tag: "#3 Recommended",
     headline: "Raw ECN pricing and low gold commission",
     desc: "True ECN execution with raw spreads from 0.0 pips, low commission on gold and no freeze levels, which suits EA Budak Ubat and GoldMind AI.",
     id: "IB72324388",
@@ -28,7 +42,7 @@ export const PARTNER_BROKERS = [
   },
   {
     name: "RoboForex",
-    tag: "#3 Recommended",
+    tag: "ProCent + $30 bonus",
     headline: "ProCent accounts and a $30 welcome bonus",
     desc: "A strong cent-account broker for grid systems. The $30 non-withdrawable welcome bonus stays in the account during drawdowns, and ProCent micro-lots give the grid more room.",
     id: "mxyg",
@@ -58,17 +72,6 @@ export const PARTNER_BROKERS = [
     features: ["Zero raw spreads", "Leverage up to 1:3000", "Cent & Standard", "FPX & DuitNow"],
     minDeposit: "$10 (Cent / Standard)",
     color: "#0ea5e9",
-  },
-  {
-    name: "Headway",
-    tag: "$150 no-deposit bonus",
-    headline: "Try 5 markets for 7 days with no deposit",
-    desc: "Claim a free $150 no-deposit trading bonus to try 5 markets for 7 days (profit withdrawals follow Headway's bonus terms). The free EA license still needs a $100 deposit.",
-    id: "516d6b",
-    url: "https://headway.partners/landings/en/bonus-150/?hwp=516d6b",
-    features: ["$150 free trading credit", "Cent accounts", "High leverage", "No deposit for the bonus"],
-    minDeposit: "$0 (bonus account)",
-    color: "#f59e0b",
   },
   {
     name: "HF Markets",

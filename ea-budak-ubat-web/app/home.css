@@ -648,6 +648,12 @@ a.hp-card:hover {
   font-size: 0.9rem;
 }
 
+.hp-broker-guide {
+  align-self: center;
+  margin-top: -4px;
+  font-size: 0.85rem;
+}
+
 .hp-broker-meta {
   display: grid;
   grid-template-columns: 1fr 1fr;

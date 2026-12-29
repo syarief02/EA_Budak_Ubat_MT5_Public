@@ -87,6 +87,11 @@ export default function BrokersView({ hide = NO_BROKERS }) {
                   >
                     Open an account <Icon name="external" size={16} />
                   </a>
+                  {b.guide && (
+                    <Link href={b.guide} className="hp-link hp-broker-guide">
+                      Step-by-step sign-up guide (Bahasa Melayu)
+                    </Link>
+                  )}
                 </article>
               ))}
             </div>

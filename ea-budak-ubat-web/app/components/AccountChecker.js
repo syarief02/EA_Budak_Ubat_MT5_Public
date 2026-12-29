@@ -18,7 +18,8 @@ function featuredBrokers(hidden) {
   const names = PARTNER_BROKERS.filter((b) => !hidden.includes(b.name))
     .slice(0, FEATURED_BROKERS.length)
     .map((b) => b.name);
-  return BROKERS.filter((b) => names.includes(b.name));
+  // Keep the ranking order of PARTNER_BROKERS (Headway first), not the order of BROKERS.
+  return names.map((n) => BROKERS.find((b) => b.name === n)).filter(Boolean);
 }
 
 // States (see docs/state-flows.md, section 2):

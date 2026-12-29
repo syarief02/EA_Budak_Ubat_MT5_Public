@@ -66,13 +66,8 @@ export default function RotatingAdBanner({ variant = "strip", hide = NO_BROKERS 
   const currentIndex = slide.index;
   const fadeState = slide.phase === "fading" ? "out" : "in";
 
-  // Randomize starting ad on client mount (avoids SSR hydration mismatch)
-  useEffect(() => {
-    if (ads.length > 1) {
-      const randomIndex = Math.floor(Math.random() * ads.length);
-      if (randomIndex !== 0) dispatch({ type: "jump", index: randomIndex });
-    }
-  }, [ads.length]);
+  // The rotation always opens on the first ad in BROKER_ADS (Headway, our #1 broker since 29 Dec 2026),
+  // so every visitor sees it first. It used to start on a random ad.
 
   // Finish a fade: runs whenever a fade starts or its target changes, never cancelled by a pause.
   useEffect(() => {
