@@ -158,6 +158,14 @@ body {
   }
 }
 
+/* ===== BROKERS HIDDEN BY COUNTRY ===== */
+/* <html data-hide-brokers> comes from proxy.js's cookie (lib/brokerRestrictions.js). This covers the first paint and
+   server-rendered parts such as the footer; client components also drop the broker from their lists. */
+html[data-hide-brokers~="FBS"] [data-broker="FBS"],
+html[data-hide-brokers~="FBS"] a[href*="fbs.partners"] {
+  display: none !important;
+}
+
 /* ===== LAYOUT ===== */
 .container {
   max-width: 1200px;

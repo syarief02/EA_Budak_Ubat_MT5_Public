@@ -6,14 +6,20 @@ import { checkAccount, getEa, EA_DATABASE, BROKERS, MT4_AUTHORIZED_ACCOUNTS, MT5
 import RotatingAdBanner from "@/app/components/RotatingAdBanner";
 import { copyText } from "@/lib/clipboard";
 import { useFlash } from "@/lib/useFlash";
-import { FEATURED_BROKERS } from "@/lib/partnerBrokers";
+import { FEATURED_BROKERS, PARTNER_BROKERS } from "@/lib/partnerBrokers";
+import { useHiddenBrokers } from "@/lib/useHiddenBrokers";
 
 const FLAGSHIP = getEa("ea-budak-ubat");
 
 // The full card shows only the featured brokers; the complete list lives on /brokers. Listing all of them here
-// made every EA page about 4,000 px longer on phones.
-const FEATURED_NAMES = FEATURED_BROKERS.map((b) => b.name);
-const SHOWN_BROKERS = BROKERS.filter((b) => FEATURED_NAMES.includes(b.name));
+// made every EA page about 4,000 px longer on phones. A broker we may not promote in the visitor's country
+// (lib/brokerRestrictions.js) is skipped, and the next partner broker takes its place.
+function featuredBrokers(hidden) {
+  const names = PARTNER_BROKERS.filter((b) => !hidden.includes(b.name))
+    .slice(0, FEATURED_BROKERS.length)
+    .map((b) => b.name);
+  return BROKERS.filter((b) => names.includes(b.name));
+}
 
 // States (see docs/state-flows.md, section 2):
 //   idle      - nothing submitted yet (submittedAccount === "")
@@ -31,6 +37,9 @@ export default function AccountChecker({
   authorizeHref = "#partner-brokers",
 }) {
   const [selectedEa, setSelectedEa] = useState(initialEa);
+  const hiddenBrokers = useHiddenBrokers();
+  const shownBrokers = useMemo(() => featuredBrokers(hiddenBrokers), [hiddenBrokers]);
+  const brokerCount = BROKERS.filter((b) => !hiddenBrokers.includes(b.name)).length;
   const [platformFilter, setPlatformFilter] = useState("all");
   const [accountNumber, setAccountNumber] = useState("");
   const [submittedAccount, setSubmittedAccount] = useState("");
@@ -568,8 +577,8 @@ export default function AccountChecker({
 
           <h5 className="brokers-title">Recommended partner brokers</h5>
           <div className="broker-interactive-grid">
-            {SHOWN_BROKERS.map((b, i) => (
-              <div key={i} className="broker-card-interactive">
+            {shownBrokers.map((b) => (
+              <div key={b.name} className="broker-card-interactive" data-broker={b.name}>
                 <div className="broker-card-top">
                   <div className="broker-title-group">
                     <span className="broker-badge-icon">🏛️</span>
@@ -607,7 +616,7 @@ export default function AccountChecker({
             ))}
           </div>
           <p className="brokers-more">
-            <Link href="/brokers">Compare all {BROKERS.length} partner brokers →</Link>
+            <Link href="/brokers">Compare all {brokerCount} partner brokers →</Link>
           </p>
         </div>
 

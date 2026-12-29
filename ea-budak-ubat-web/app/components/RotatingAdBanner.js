@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo, useReducer } from "react";
 import Image from "next/image";
 import { getActiveAds, BROKER_ADS } from "@/lib/adsData";
+import { useHiddenBrokers } from "@/lib/useHiddenBrokers";
 
 const FALLBACK_BANNER = "/banners/default-banner.svg";
 const AUTO_ADVANCE_MS = 6000;
@@ -47,14 +48,16 @@ function BannerImage({ ad, className }) {
 
 const NO_BROKERS = [];
 
-// `hide` lists broker names whose ads are left out (FBS on /brokers for visitors from Indonesia, see proxy.js).
+// `hide` lists broker names whose ads are left out (FBS on /brokers for visitors from Indonesia and South Africa, see
+// proxy.js); ads of brokers hidden for the visitor's country (lib/brokerRestrictions.js) are left out on every page.
 export default function RotatingAdBanner({ variant = "strip", hide = NO_BROKERS }) {
-  const hideKey = hide.join("|");
+  const hidden = useHiddenBrokers(hide);
+  const hideKey = hidden.join("|");
   const ads = useMemo(() => {
-    const shown = (list) => list.filter((ad) => !hide.includes(ad.broker));
+    const shown = (list) => list.filter((ad) => !hidden.includes(ad.broker));
     const active = shown(getActiveAds());
     return active.length > 0 ? active : shown(BROKER_ADS);
-    // hideKey stands in for `hide`, so a new array with the same names doesn't rebuild the list
+    // hideKey stands in for `hidden`, so a new array with the same names doesn't rebuild the list
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hideKey]);
 

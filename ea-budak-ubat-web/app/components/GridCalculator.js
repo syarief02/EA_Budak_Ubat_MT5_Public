@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { BROKERS } from "@/lib/authorizedAccounts";
+import { useHiddenBrokers } from "@/lib/useHiddenBrokers";
 
 // A number input whose text is kept as typed (draft) while focused, separate from the number the maths uses.
 // The number updates live whenever the draft is a valid value >= min; on blur the field shows the clamped number.
@@ -136,41 +137,44 @@ export default function GridCalculator() {
   const isDanger = finalLayer.ddPercent >= 70;
 
   // Best Broker recommendation based on inputs
+  const hiddenBrokers = useHiddenBrokers();
   const recommendedBroker = useMemo(() => {
+    // Brokers we may not promote in the visitor's country (lib/brokerRestrictions.js) are never recommended.
+    const brokers = hiddenBrokers.length ? BROKERS.filter((b) => !hiddenBrokers.includes(b.name)) : BROKERS;
     if (accountType === "cent") {
       // Note: FBS does not offer cent accounts (standard only). Recommend brokers with dedicated Cent/Micro accounts.
       return (
-        BROKERS.find((b) => b.name === "Headway") ||
-        BROKERS.find((b) => b.name === "HF Markets") ||
-        BROKERS.find((b) => b.name === "Markets4you") ||
-        BROKERS[0]
+        brokers.find((b) => b.name === "Headway") ||
+        brokers.find((b) => b.name === "HF Markets") ||
+        brokers.find((b) => b.name === "Markets4you") ||
+        brokers[0]
       );
     }
 
     // Standard Account recommendations
     if (symbol === "XAUUSD") {
       return (
-        BROKERS.find((b) => b.name === "Tickmill") ||
-        BROKERS.find((b) => b.name === "XM") ||
-        BROKERS[0]
+        brokers.find((b) => b.name === "Tickmill") ||
+        brokers.find((b) => b.name === "XM") ||
+        brokers[0]
       );
     }
 
     if (leverage >= 2000) {
       // FBS offers high-leverage 1:3000 Standard accounts with 0.01s execution
       return (
-        BROKERS.find((b) => b.name === "FBS") ||
-        BROKERS.find((b) => b.name === "Headway") ||
-        BROKERS[0]
+        brokers.find((b) => b.name === "FBS") ||
+        brokers.find((b) => b.name === "Headway") ||
+        brokers[0]
       );
     }
 
     return (
-      BROKERS.find((b) => b.name === "FBS") ||
-      BROKERS.find((b) => b.name === "CXM Direct") ||
-      BROKERS[0]
+      brokers.find((b) => b.name === "FBS") ||
+      brokers.find((b) => b.name === "CXM Direct") ||
+      brokers[0]
     );
-  }, [symbol, accountType, leverage, balanceUSD]);
+  }, [symbol, accountType, leverage, balanceUSD, hiddenBrokers]);
 
   return (
     <div className="grid-calc-card glass-card animate-in">

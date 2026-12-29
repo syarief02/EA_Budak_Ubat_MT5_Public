@@ -11,13 +11,16 @@ import Icon from "@/app/components/Icon";
 import RotatingAdBanner from "@/app/components/RotatingAdBanner";
 import LicenseClaim from "@/app/components/LicenseClaim";
 import { PARTNER_BROKERS, CLIENT_PERKS, FREE_LICENSE_MIN_DEPOSIT } from "@/lib/partnerBrokers";
+import { useHiddenBrokers } from "@/lib/useHiddenBrokers";
 
 const NO_BROKERS = [];
 
-// The /brokers page body. `hide` lists broker names to leave out of the cards, the license form and the
-// banner strip: /brokers/indonesia passes ["FBS"], and proxy.js shows that version to visitors from Indonesia.
+// The /brokers page body. `hide` lists broker names to leave out of the cards, the license form, the banner strip
+// and the footer: /brokers/no-fbs passes ["FBS"], and proxy.js shows that version to visitors from Indonesia and
+// South Africa. Brokers hidden for the visitor's country (lib/brokerRestrictions.js) are added to the list.
 export default function BrokersView({ hide = NO_BROKERS }) {
-  const brokers = PARTNER_BROKERS.filter((b) => !hide.includes(b.name));
+  const hidden = useHiddenBrokers(hide);
+  const brokers = PARTNER_BROKERS.filter((b) => !hidden.includes(b.name));
   const [copied, flashCopied] = useFlash(2000); // { id, ok } while the label shows
 
   const copyCode = async (id) => {
@@ -52,7 +55,7 @@ export default function BrokersView({ hide = NO_BROKERS }) {
           <div className="container">
             <div className="hp-broker-grid">
               {brokers.map((b, i) => (
-                <article key={b.name} className="hp-card hp-broker" style={{ "--accent": b.color }}>
+                <article key={b.name} className="hp-card hp-broker" style={{ "--accent": b.color }} data-broker={b.name}>
                   <div className="hp-broker-top">
                     <h2>{b.name}</h2>
                     <span className="hp-tag">{b.tag}</span>
@@ -153,7 +156,7 @@ export default function BrokersView({ hide = NO_BROKERS }) {
         </section>
       </main>
 
-      <SiteFooter hide={hide} />
+      <SiteFooter hide={hidden} />
     </div>
   );
 }

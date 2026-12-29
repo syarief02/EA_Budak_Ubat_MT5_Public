@@ -1,9 +1,9 @@
 import BrokersView from "../BrokersView";
 import { PARTNER_BROKERS } from "@/lib/partnerBrokers";
 
-// /brokers for visitors from Indonesia: proxy.js rewrites /brokers here when Vercel's
-// x-vercel-ip-country header is "ID", so the address bar still shows /brokers.
-// FBS is left out of the cards, the license form and the banner strip (owner's request, 2 Dec 2026).
+// /brokers without FBS: proxy.js rewrites /brokers here for visitors from Indonesia (owner's request, 2 Dec 2026)
+// and South Africa (FBS forbids promotion there, 29 Dec 2026), so the address bar still shows /brokers.
+// FBS is left out of the cards, the license form, the banner strip and the footer.
 const HIDDEN_BROKERS = ["FBS"];
 
 export const metadata = {
@@ -12,6 +12,6 @@ export const metadata = {
   alternates: { canonical: "/brokers" },
 };
 
-export default function IndonesiaBrokersPage() {
+export default function BrokersWithoutFbsPage() {
   return <BrokersView hide={HIDDEN_BROKERS} />;
 }

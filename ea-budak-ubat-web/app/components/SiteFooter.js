@@ -8,7 +8,9 @@ const MQL5_MARKET_LINK = "https://www.mql5.com/en/market/product/195399";
 const SIGNAL_LINK = "https://www.mql5.com/en/channels/eabudakubat";
 
 // Site-wide footer (every page uses it); uses the shared .footer styles from globals.css plus hp- styles.
-// `hide` lists broker names to leave out of the broker column (FBS on /brokers for visitors from Indonesia, see proxy.js).
+// `hide` lists broker names to leave out of the broker column (FBS on /brokers for visitors from Indonesia and South
+// Africa, see proxy.js). On other pages the data-broker attribute lets globals.css hide a broker for the visitor's
+// country (lib/brokerRestrictions.js).
 export default function SiteFooter({ hide }) {
   const brokers = hide?.length ? PARTNER_BROKERS.filter((b) => !hide.includes(b.name)) : PARTNER_BROKERS;
   const featured = hide?.length ? brokers.slice(0, FEATURED_BROKERS.length) : FEATURED_BROKERS;
@@ -42,7 +44,7 @@ export default function SiteFooter({ hide }) {
             <h4>Partner brokers</h4>
             <ul className="footer-links">
               {featured.map((b) => (
-                <li key={b.name}>
+                <li key={b.name} data-broker={b.name}>
                   <a href={b.url} target="_blank" rel="noopener noreferrer sponsored">{b.name}</a>
                 </li>
               ))}

@@ -12,6 +12,7 @@ import RotatingAdBanner from "@/app/components/RotatingAdBanner";
 import { AUTHORIZED_ACCOUNTS_DISPLAY, getEa, TRIAL_FILE_DATE } from "@/lib/authorizedAccounts";
 import { FEATURED_BROKERS, PARTNER_BROKERS, FREE_LICENSE_MIN_DEPOSIT } from "@/lib/partnerBrokers";
 import { PRODUCT_TYPES, getProductType, productPath } from "@/lib/productTypes";
+import { useHiddenBrokers } from "@/lib/useHiddenBrokers";
 
 // Built from TRIAL.expiryDate in lib/authorizedAccounts.js, so the monthly expiry update moves these too.
 const { downloadMt4: DOWNLOAD_MT4, downloadMt5: DOWNLOAD_MT5 } = getEa("ea-budak-ubat");
@@ -165,6 +166,10 @@ function useLatestMarketProducts(count = 3) {
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState(0);
+  // Brokers we may not promote in the visitor's country are left out, and the next partner broker moves up.
+  const hiddenBrokers = useHiddenBrokers();
+  const brokers = PARTNER_BROKERS.filter((b) => !hiddenBrokers.includes(b.name));
+  const featuredBrokers = brokers.slice(0, FEATURED_BROKERS.length);
   const { latest: latestProducts, total: productTotal } = useLatestMarketProducts(3);
 
   return (
@@ -246,7 +251,7 @@ export default function Home() {
           <div className="container hp-stats-grid">
             <div><strong>{AUTHORIZED_ACCOUNTS_DISPLAY}</strong><span>Authorized accounts</span></div>
             <div><strong>2014</strong><span>First public release</span></div>
-            <div><strong>{PARTNER_BROKERS.length}</strong><span>Partner brokers</span></div>
+            <div><strong>{brokers.length}</strong><span>Partner brokers</span></div>
             <div><strong>6</strong><span>Expert Advisors</span></div>
           </div>
         </section>
@@ -281,8 +286,8 @@ export default function Home() {
             </SectionHead>
 
             <div className="hp-broker-grid">
-              {FEATURED_BROKERS.map((b) => (
-                <article key={b.name} className="hp-card hp-broker" style={{ "--accent": b.color }}>
+              {featuredBrokers.map((b) => (
+                <article key={b.name} className="hp-card hp-broker" style={{ "--accent": b.color }} data-broker={b.name}>
                   <div className="hp-broker-top">
                     <h3>{b.name}</h3>
                     <span className="hp-tag">{b.tag}</span>
@@ -316,7 +321,7 @@ export default function Home() {
 
             <div className="hp-center">
               <Link href="/brokers" className="hp-btn hp-btn-ghost">
-                Compare all {PARTNER_BROKERS.length} partner brokers <Icon name="arrowRight" size={18} />
+                Compare all {brokers.length} partner brokers <Icon name="arrowRight" size={18} />
               </Link>
             </div>
             <p className="hp-disclosure">
@@ -569,7 +574,7 @@ export default function Home() {
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter hide={hiddenBrokers} />
     </div>
   );
 }

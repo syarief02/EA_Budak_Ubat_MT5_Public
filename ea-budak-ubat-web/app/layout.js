@@ -7,6 +7,11 @@ import FluidCanvas from "@/app/components/FluidCanvas";
 import LiquidGlassEffects from "@/app/components/LiquidGlassEffects";
 import CommandTerminal from "@/app/components/CommandTerminal";
 import RevealOnScroll from "@/app/components/RevealOnScroll";
+import { HIDDEN_BROKERS_COOKIE } from "@/lib/brokerRestrictions";
+
+// Copies proxy.js's cookie to <html data-hide-brokers> before the first paint, so globals.css can hide brokers we
+// may not promote in the visitor's country (lib/brokerRestrictions.js) before any component has run.
+const HIDDEN_BROKERS_SCRIPT = `try{var m=document.cookie.match(/(?:^|;\\s*)${HIDDEN_BROKERS_COOKIE}=([^;]*)/);if(m&&m[1])document.documentElement.setAttribute("data-hide-brokers",decodeURIComponent(m[1]).split(",").join(" "))}catch(e){}`;
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-jetbrains" });
@@ -55,8 +60,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    // suppressHydrationWarning: HIDDEN_BROKERS_SCRIPT may add data-hide-brokers to <html> before React hydrates.
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
+        <script id="hidden-brokers" dangerouslySetInnerHTML={{ __html: HIDDEN_BROKERS_SCRIPT }} />
         <script
           id="fb-pixel"
           dangerouslySetInnerHTML={{

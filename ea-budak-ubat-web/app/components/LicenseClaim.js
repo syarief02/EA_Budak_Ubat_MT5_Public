@@ -7,6 +7,7 @@ import { copyText } from "@/lib/clipboard";
 import { event } from "@/lib/fpixel";
 import { useFlash } from "@/lib/useFlash";
 import { PARTNER_BROKERS } from "@/lib/partnerBrokers";
+import { useHiddenBrokers } from "@/lib/useHiddenBrokers";
 
 const TELEGRAM_URL = "https://t.me/SyariefAzman";
 const SUPPORT_EMAIL = "support@eabudakubat.com";
@@ -16,10 +17,12 @@ const PLATFORMS = ["MT4", "MT5"];
 // Nothing is submitted to our servers: the message is copied, or handed to the visitor's own mail app.
 // Broker, platform and account number are all needed to whitelist the right build, so the buttons stay
 // disabled until each one is filled in.
-// `hide` lists broker names to leave out of the broker list (FBS for visitors from Indonesia, see proxy.js).
+// `hide` lists broker names to leave out of the broker list (FBS for visitors from Indonesia and South Africa, see
+// proxy.js); brokers hidden for the visitor's country (lib/brokerRestrictions.js) are left out on every page.
 const NO_BROKERS = [];
 
 export default function LicenseClaim({ hide = NO_BROKERS }) {
+  const hidden = useHiddenBrokers(hide);
   const [broker, setBroker] = useState("");
   const [platform, setPlatform] = useState("");
   const [account, setAccount] = useState("");
@@ -74,7 +77,7 @@ export default function LicenseClaim({ hide = NO_BROKERS }) {
           <span>Broker</span>
           <select value={broker} onChange={(e) => setBroker(e.target.value)}>
             <option value="">Select your broker</option>
-            {PARTNER_BROKERS.filter((b) => !hide.includes(b.name)).map((b) => (
+            {PARTNER_BROKERS.filter((b) => !hidden.includes(b.name)).map((b) => (
               <option key={b.name} value={b.name}>{b.name}</option>
             ))}
           </select>
