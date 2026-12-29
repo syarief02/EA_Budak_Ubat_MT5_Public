@@ -250,7 +250,7 @@ Register through one of the author's broker partner links below. After registeri
 | **Markets4you** | [Register](https://account.markets4you.online/en/user-registration/?affid=4hcnvz4) | `4hcnvz4` |
 | **InstaForex** | [Register](https://www.instaforex.com?x=KUSD) | `KUSD` |
 | **LiteForex** | [Register](https://www.litefinance.com/?uid=805161060) | `805161060` |
-| **XM** | [Register](https://clicks.pipaffiliates.com/c?m=150422&c=862266) | `HVVR7` |
+| **XM** | [Register](https://eabudakubat.com/go/xm) | `HVVR7` |
 | **Valetax** | [Register](https://ma.valetax.com/p/1939088) | `1939088` |
 | **HF Markets** | [Register](https://banner-api.hfmmalaysia.com/link/e993b134?regulator=HFSV&refid=30572923) | `30572923` |
 | **Eightcap** | [Register](https://partners.eightcap.com/click?campaign_id=1&ref_id=8660) | `8660` |

@@ -49,11 +49,22 @@ const securityHeaders = [
   },
 ];
 
+// Partner links that ad blockers hide. Brave Shields and EasyList-based blockers hide every
+// <a href="https://clicks.pipaffiliates.com/..."> (XM's affiliate tracker), which emptied the XM ad banner and hid
+// its "Open an account" buttons (found 29 Dec 2026). The site links to /go/<broker> on our own domain instead, and
+// this redirects to the real partner link. The broker entries in lib/ (partnerBrokers.js, authorizedAccounts.js,
+// adsData.js) use the /go/ path; the real link lives only here.
+const GO_LINKS = {
+  xm: 'https://clicks.pipaffiliates.com/c?m=150422&c=862266',
+};
+
 const nextConfig = {
   async redirects() {
     return [
       // The /reel promo storyboard page was retired in Nov 2026; send old links to the home page.
       { source: '/reel', destination: '/', permanent: true },
+      // Temporary (307), so a changed partner link takes effect at once and isn't cached by browsers.
+      ...Object.entries(GO_LINKS).map(([slug, url]) => ({ source: `/go/${slug}`, destination: url, permanent: false })),
     ];
   },
   async headers() {

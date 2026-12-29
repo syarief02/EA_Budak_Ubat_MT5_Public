@@ -101,7 +101,7 @@ export const BROKER_ADS = [
     desc: "Instantly increase your trading power with a 100% deposit bonus. Trade Gold, global shares, indices, and forex pairs with zero requotes!",
     shortDesc: "100% deposit bonus on your trading capital. Trade global equities, FX, and Gold with XM.",
     cta: "Trade Now at XM ➜",
-    url: "https://clicks.pipaffiliates.com/c?m=150422&c=862266",
+    url: "/go/xm",
     image: "/banners/xm-banner.png",
     imageAlt: "XM 100% Deposit Bonus",
     accentColor: "#ef4444",

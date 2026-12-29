@@ -57,7 +57,7 @@ export const PARTNER_BROKERS = [
     headline: "Low spreads with Micro and Standard accounts",
     desc: "Globally regulated broker with a 100% deposit bonus, no requotes and competitive pricing on gold, indices and FX.",
     id: "HVVR7",
-    url: "https://clicks.pipaffiliates.com/c?m=150422&c=862266",
+    url: "/go/xm", // our redirect to the XM partner link: ad blockers hide direct links (next.config.mjs)
     features: ["100% deposit bonus", "Low spreads", "Micro & Standard", "Fast local withdrawals"],
     minDeposit: "$10 (Micro / Standard)",
     color: "#ef4444",

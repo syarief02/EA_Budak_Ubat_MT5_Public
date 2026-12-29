@@ -7,11 +7,17 @@ import { PARTNER_BROKERS } from "@/lib/partnerBrokers";
 
 // Hosts of the partner (IB) sign-up links. A click on any of them, wherever the link sits (broker cards, footer,
 // ad banners, calculators), is the start of a broker account application: the step that funds the free license.
-const PARTNER_HOSTS = new Set(PARTNER_BROKERS.map((b) => new URL(b.url).hostname));
+// Some partner links are our own /go/<broker> redirects instead (next.config.mjs), used where ad blockers hide links
+// to the broker's affiliate tracker; those are relative, so they are matched by path, not host.
+const PARTNER_HOSTS = new Set(
+  PARTNER_BROKERS.filter((b) => /^https?:\/\//.test(b.url)).map((b) => new URL(b.url).hostname)
+);
 
 const isPartnerLink = (href) => {
   try {
-    return PARTNER_HOSTS.has(new URL(href, window.location.href).hostname);
+    const url = new URL(href, window.location.href);
+    if (url.origin === window.location.origin) return url.pathname.startsWith("/go/");
+    return PARTNER_HOSTS.has(url.hostname);
   } catch {
     return false;
   }

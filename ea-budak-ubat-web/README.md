@@ -899,7 +899,7 @@ Clients who have registered through my link can just PM the trading account numb
 | **Markets4you** | [Register](https://account.markets4you.online/en/user-registration/?affid=4hcnvz4) | `4hcnvz4` | info@markets4you.com |
 | **InstaForex** | [Register](https://www.instaforex.com?x=KUSD) | `KUSD` | support@instaforex.com |
 | **LiteForex** | [Register](https://www.litefinance.com/?uid=805161060) | `805161060` | clients@litefinance.com |
-| **XM** | [Register](https://clicks.pipaffiliates.com/c?m=150422&c=862266) | `HVVR7` | XM Support |
+| **XM** | [Register](https://eabudakubat.com/go/xm) | `HVVR7` | XM Support |
 | **Valetax** | [Register](https://ma.valetax.com/p/1939088) | `1939088` | contact@valetax.com |
 | **HF Markets** | [Register](https://banner-api.hfmmalaysia.com/link/e993b134?regulator=HFSV&refid=30572923) | `30572923` | support@hfm.com |
 | **Eightcap** | [Register](https://partners.eightcap.com/click?campaign_id=1&ref_id=8660) | `8660` | customerservice@eightcap.com |
