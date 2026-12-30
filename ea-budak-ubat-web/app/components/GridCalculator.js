@@ -80,12 +80,9 @@ export default function GridCalculator() {
     let cumDrawdown = 0;
 
     for (let i = 1; i <= maxLayers; i++) {
-      let lot;
-      if (i === 1) {
-        lot = Number(baseLot);
-      } else {
-        lot = Math.round(rows[i - 2].lot * multiplier * 100) / 100;
-      }
+      // Same sizing as the EA (NormalizeLot): start lot x multiplier^(open layers), rounded DOWN to the 0.01 step.
+      // Compounding the already rounded lot kept 0.01 x 1.3 stuck at 0.01 on every layer.
+      const lot = Math.max(1, Math.floor(Number(baseLot) * Math.pow(multiplier, i - 1) * 100 + 1e-7)) / 100;
       cumLots = Math.round((cumLots + lot) * 100) / 100;
 
       // Distance step
