@@ -165,9 +165,12 @@ export default function EABudakUbatPage() {
           <h1>
             <span className="gradient-text">EA Budak Ubat</span>
           </h1>
-          <p className="hero-subtitle">
+          <p className="hero-subtitle" style={{ marginBottom: "16px" }}>
             A powerful grid-based martingale Expert Advisor for MetaTrader 4 & MetaTrader 5.
             Designed for ranging pairs on the M5 timeframe with 4 analysis methods and volatility-based AutoConfig.
+          </p>
+          <p style={{ margin: "0 auto 32px", fontSize: "0.95rem" }}>
+            <a href="#download" style={{ textDecoration: "underline" }}>⬇️ Free demo download (MT4 / MT5)</a>
           </p>
           {/* DUAL-TRACK ACQUISITION MATRIX */}
           <div className="dual-track-container animate-in">
@@ -205,7 +208,7 @@ export default function EABudakUbatPage() {
             </div>
 
             {/* Track 2: Free Community Edition */}
-            <div className="track-card">
+            <div className="track-card" id="download">
               <div>
                 <span className="track-tag community">Free / Partner Whitelist</span>
                 <h3 className="track-title">Community Whitelist Edition</h3>
