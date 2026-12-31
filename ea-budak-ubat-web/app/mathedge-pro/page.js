@@ -25,7 +25,7 @@ const SETTINGS = [
     { name: "Lots", def: "0.10", desc: "Fixed lot size per trade" },
     { name: "UseRiskPercent", def: "false", desc: "Calculate lots dynamically based on RiskPercent" },
     { name: "RiskPercent", def: "1.0", desc: "% of free margin risked per trade" },
-    { name: "MaxSpreadPoints", def: "300", desc: "Orders skipped if spread exceeds this value" },
+    { name: "MaxSpreadPoints", def: "300", desc: "Orders skipped if spread exceeds this value. Raise it if your broker's index spread is higher (e.g. 1000 for US30.F on HFM)" },
     { name: "PlacePendingOrders", def: "true", desc: "Place pending orders at calculated levels" },
     { name: "CancelPendingsAfterWindow", def: "true", desc: "Cancel unfilled pendings after window closes" },
     { name: "CloseOpenAtWindowEnd", def: "false", desc: "Close open positions when window ends" },
@@ -40,6 +40,9 @@ const FAQS = [
     { q: "Why aren't T2 and T3 appearing?", a: "T2 and T3 only place after T1 is filled — this is by design. T1 acts as the activation trade." },
     { q: "My levels don't match TradingView", a: "Toggle UseCustomNYDailyOHLC between true and false. Your broker's D1 candle boundaries may differ from NY 18:00 boundaries." },
     { q: "Does it work on forex pairs?", a: "No. The strategy is specifically designed for US index math. Using it on forex would produce meaningless levels." },
+    { q: "The dashboard says OPEN but T1 stays on waiting. Why?", a: "Most often the spread is above MaxSpreadPoints, so the order is skipped. Compare the Spread line on the dashboard with your limit. On HFM, for example, US30.F has a spread of 6 index points or more, which shows as 600+ points, so the default limit of 300 blocks every order. Press F7 on the chart, open Inputs and raise MaxSpreadPoints (1000 suits US30.F on HFM). Also check that Algo Trading is on." },
+    { q: "How much balance does it need?", a: "Work it out from your broker's smallest lot. On HFM, US30.F starts at 0.1 lot, which is $0.10 per index point, and up to 3 trades can be open together ($0.30 per point). US30 can move several hundred points in a day and there is no stop loss by default, so a 300-point move against all three trades is about $90. A $20 account can be wiped out in one session. Run it on a demo first." },
+    { q: "Can I run it on a Cent account?", a: "Only if your broker offers US indices on Cent. Many do not: HFM Cent accounts, for example, have forex and gold only, so US30.F needs one of their other account types." },
     { q: "Is there a stop loss?", a: "The core strategy does not define a stop loss. Set EmergencySL_Points > 0 for a safety net if desired." },
 ];
 
@@ -70,7 +73,7 @@ export default function MathEdgeProPage() {
                         <span className="mathedge-gradient-text">MathEdge Pro</span>
                     </h1>
                     <p className="hero-subtitle">
-                        Automated math-based index trading for MetaTrader 4. Calculates daily levels,
+                        Automated math-based index trading for MetaTrader 4 and 5. Calculates daily levels,
                         determines bias, and executes a strict 3-trade pending order sequence — fully automated.
                     </p>
                     <div className="hero-actions">
@@ -168,8 +171,8 @@ export default function MathEdgeProPage() {
                             <div>
                                 <strong style={{ color: "var(--accent-red)" }}>1. Download the EA</strong>
                                 <p style={{ marginTop: 8 }}>
-                                    <strong>MT4:</strong> Download <code>MathEdge Pro v1.1 - MT4.ex4</code> using the button above.
-                                    <br /><strong>MT5:</strong> The MT5 source file (<code>MathEdge Pro.mq5</code>) is available in the <code>MT5/</code> folder. Open it in MetaEditor and compile to get the <code>.ex5</code> file.
+                                    <strong>MT4:</strong> Download the <code>.ex4</code> file using the MT4 button above.
+                                    <br /><strong>MT5:</strong> Download the <code>.ex5</code> file using the MT5 button above. It is ready to use, no compiling needed.
                                 </p>
                             </div>
                             <div>
