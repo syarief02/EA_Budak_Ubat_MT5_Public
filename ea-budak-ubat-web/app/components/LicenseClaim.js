@@ -33,6 +33,9 @@ export default function LicenseClaim({ hide = NO_BROKERS }) {
   const ready = Boolean(broker && platform && accountOk);
   const partnerCode = PARTNER_BROKERS.find((b) => b.name === broker)?.id;
   const transferReady = Boolean(partnerCode && accountOk);
+  // JustMarkets clients change partner themselves, and only accounts opened after the change move to the new partner,
+  // so a "please move my account" request does not work there (seen in a client's Personal Area, 31 Dec 2026).
+  const selfServiceChange = broker === "JustMarkets";
 
   const message = [
     "Hello, I would like to request the free EA Budak Ubat license.",
@@ -146,17 +149,33 @@ export default function LicenseClaim({ hide = NO_BROKERS }) {
 
       <details className="hp-claim-transfer">
         <summary>Opened this account without our link?</summary>
-        <p>
-          Only accounts under our partner code qualify. Ask {broker ? `${broker}'s` : "your broker's"} support (live
-          chat, or the support email in your client area) to move the account under our code. Copy the request below
-          and send it to them. The broker decides; once they confirm the move, send the license request above.
-        </p>
-        <pre className="hp-claim-preview" aria-label="Transfer request preview">{transferMessage}</pre>
-        <div className="hp-actions hp-actions-left">
-          <button type="button" className="hp-btn hp-btn-ghost" disabled={!transferReady} onClick={copyTransfer}>
-            {transferCopied ? (transferCopied.ok ? "Request copied" : "Copy blocked, select it by hand") : "Copy transfer request"}
-          </button>
-        </div>
+        {selfServiceChange ? (
+          <>
+            <p>
+              With JustMarkets you change this yourself. Open the Partner change page in your JustMarkets Personal Area,
+              enter our partner code <strong>{partnerCode}</strong> and press Continue.
+            </p>
+            <p>
+              Only trading accounts you open <strong>after</strong> the change count, and your existing accounts stay as
+              they are. Once the request shows Completed, open a new trading account in the same Personal Area and send
+              us that number with the form above. JustMarkets allows one partner change every 12 days.
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              Only accounts under our partner code qualify. Ask {broker ? `${broker}'s` : "your broker's"} support (live
+              chat, or the support email in your client area) to move the account under our code. Copy the request below
+              and send it to them. The broker decides; once they confirm the move, send the license request above.
+            </p>
+            <pre className="hp-claim-preview" aria-label="Transfer request preview">{transferMessage}</pre>
+            <div className="hp-actions hp-actions-left">
+              <button type="button" className="hp-btn hp-btn-ghost" disabled={!transferReady} onClick={copyTransfer}>
+                {transferCopied ? (transferCopied.ok ? "Request copied" : "Copy blocked, select it by hand") : "Copy transfer request"}
+              </button>
+            </div>
+          </>
+        )}
       </details>
     </div>
   );
