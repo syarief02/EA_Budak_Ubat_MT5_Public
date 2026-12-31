@@ -44,6 +44,7 @@ const FAQS = [
     { q: "How much balance does it need?", a: "Work it out from your broker's smallest lot. On HFM, US30.F starts at 0.1 lot, which is $0.10 per index point, and up to 3 trades can be open together ($0.30 per point). US30 can move several hundred points in a day and there is no stop loss by default, so a 300-point move against all three trades is about $90. A $20 account can be wiped out in one session. Run it on a demo first." },
     { q: "Can I run it on a Cent account?", a: "Only if your broker offers US indices on Cent. Many do not: HFM Cent accounts, for example, have forex and gold only, so US30.F needs one of their other account types." },
     { q: "Is there a stop loss?", a: "The core strategy does not define a stop loss. Set EmergencySL_Points > 0 for a safety net if desired." },
+    { q: "Can I run it on the same account as EA Budak Ubat?", a: "Yes. Each EA only manages its own orders (MathEdge Pro uses MagicNumber 260128 and trades US indices, Budak Ubat trades forex pairs), so neither will close the other's trades. They do share one balance and margin, though. A deep Budak Ubat grid leaves less margin for MathEdge, and Budak Ubat's MaxDrawdownPct and EmergencyMarginLevel guards measure the whole account, so MathEdge losses count towards them too. While you are testing, run each EA on its own demo account so you can see which one made or lost what." },
 ];
 
 export default function MathEdgeProPage() {
