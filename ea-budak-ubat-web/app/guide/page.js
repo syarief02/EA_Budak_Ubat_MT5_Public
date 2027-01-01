@@ -233,7 +233,7 @@ const PRODUCTS = [
         faqs: [
             { q: "Why isn't the EA trading?", a: "All 4 TFs × 4 indicators must agree. May take hours/days for a signal — quality over quantity." },
             { q: "Is martingale safe?", a: "Risky. 2.25x after 3 losses = ~11x base lot. Always cap with MaxLots." },
-            { q: "Can I backtest?", a: "Yes. Strategy Tester (Ctrl+R). MTF modes need history for all timeframes." },
+            { q: "Can I backtest?", a: "Yes. Open the Strategy Tester (Ctrl+R) and start with EURUSD M5, because the default settings are made for it. Avoid M1: the grid can add a layer every minute. For gold, download the Gold preset from eabudakubat.com/tools, load it in the tester's Inputs tab (right-click > Load) and add a StopLoss_Inp if you want a hard cut, since the preset has none. Use the deposit you plan to fund: for a $100 Cent account, test with 10,000. Include a strong one-way month, not only calm ones. MTF modes need history for all timeframes." },
         ],
     },
     {
