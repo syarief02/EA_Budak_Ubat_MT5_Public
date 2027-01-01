@@ -13,14 +13,19 @@ import SiteFooter from "@/app/components/SiteFooter";
 
 export default function ToolsPage() {
   const [activeTab, setActiveTab] = useState("simulator");
+  const [linkedPreset, setLinkedPreset] = useState(null);
 
   useEffect(() => {
-    // Open the tab named in the URL hash (e.g. #calculator, #presets, #simulator),
+    // Open the tab named in the URL hash (e.g. #calculator, #presets, #simulator; #gold opens the
+    // Preset Studio with the Gold preset already selected),
     // on load and when an in-page link changes the hash (the Set Generator links to #calculator).
     const applyHash = () => {
       const hash = window.location.hash.replace("#", "");
       if (hash === "calculator" || hash === "presets" || hash === "simulator") {
         setActiveTab(hash);
+      } else if (hash === "gold") {
+        setLinkedPreset("gold");
+        setActiveTab("presets");
       }
     };
     applyHash();
@@ -192,7 +197,7 @@ export default function ToolsPage() {
                 Download pre-calibrated parameter files or customize grid multipliers, ADR auto-config ratios, and take profit targets ready to load directly into MetaTrader.
               </p>
             </div>
-            <SetGenerator />
+            <SetGenerator key={linkedPreset || "default"} initialPresetId={linkedPreset} />
           </div>
         )}
 

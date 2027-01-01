@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFlash } from "@/lib/useFlash";
 
 const BOOL_PARAMS = new Set(["GridTrading", "UseRSIFilter", "EnableBreakEven", "AutoConfig"]);
@@ -231,10 +231,13 @@ const PRESETS = [
   },
 ];
 
-export default function SetGenerator() {
+// initialPresetId: preset to open with (used by the /tools#gold link); the page scrolls to its download button.
+export default function SetGenerator({ initialPresetId = null }) {
+  const initialPreset = PRESETS.find((p) => p.id === initialPresetId) || PRESETS[1];
+  const previewRef = useRef(null);
   const [platformId, setPlatformId] = useState("mt5");
-  const [selectedPresetId, setSelectedPresetId] = useState("balanced");
-  const [customParams, setCustomParams] = useState(PRESETS[1].params);
+  const [selectedPresetId, setSelectedPresetId] = useState(initialPreset.id);
+  const [customParams, setCustomParams] = useState(initialPreset.params);
   // "Downloaded" describes the file just saved; any edit below resets it (states: valid / invalid / downloaded).
   const [downloaded, flashDownloaded, resetDownloaded] = useFlash(4000, false);
 
@@ -245,6 +248,10 @@ export default function SetGenerator() {
   const changedKeys = platform.inputs
     .map(([key]) => key)
     .filter((key) => String(customParams[key]) !== String(selectedPreset.params[key]));
+
+  useEffect(() => {
+    if (initialPresetId) previewRef.current?.scrollIntoView({ block: "center" });
+  }, [initialPresetId]);
 
   const handleSelectPreset = (preset) => {
     setSelectedPresetId(preset.id);
@@ -357,7 +364,7 @@ export default function SetGenerator() {
 
       {/* PRESET PARAMETERS PREVIEW & CUSTOMIZER */}
       <div className="preset-preview-section">
-        <div className="preset-preview-header">
+        <div className="preset-preview-header" ref={previewRef}>
           <div>
             <h4>
               Selected: <span className="highlight-text">{selectedPreset.name}</span>
