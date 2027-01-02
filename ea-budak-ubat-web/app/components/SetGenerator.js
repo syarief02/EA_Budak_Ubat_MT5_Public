@@ -498,6 +498,15 @@ export default function SetGenerator({ initialPresetId = null }) {
           <span className="load-icon">💡</span>
           <div>
             <strong>How to load in MetaTrader:</strong> Open chart → Press <kbd>F7</kbd> (or right-click → <em>Expert Advisors</em> → <em>Properties</em>) → Go to <strong>Inputs</strong> tab → Click <strong>Load</strong> → Choose the downloaded <code>.set</code> file → Click <strong>OK</strong>!
+            <br />
+            <strong>In the {isMt5 ? "MT5" : "MT4"} Strategy Tester:</strong>{" "}
+            {isMt5 ? (
+              <>Pick the EA, symbol and timeframe in the <em>Settings</em> tab → Go to the <strong>Inputs</strong> tab → Right-click the list → <strong>Load</strong> → Choose the <code>.set</code> file.</>
+            ) : (
+              <>Pick the EA, symbol and timeframe → Click <em>Expert properties</em> → <strong>Inputs</strong> tab → <strong>Load</strong> → Choose the <code>.set</code> file.</>
+            )}
+            <br />
+            <strong>Did it load?</strong> The list should now show Take profit in pips = {customParams.TakeProfit} and MagicNumber = {customParams.MagicNumber}.
           </div>
         </div>
       </div>
